@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexline Twin</title>
+  <meta name="description" content="Nexline Twin Prototype" />
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #f9f9f9;
+    }
+    iframe {
+      border: none;
+      width: 100%;
+      height: 100%;
+    }
+    .fallback {
+      display: none;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <iframe 
+      src="https://mfg-analytics.emergent.host/login/" 
+      id="Twin-Nexline"
+      allowfullscreen>
+  </iframe>
+
+  <div class="fallback" id="fallback">
+    <h2>Nexline Twin</h2>
+    <p>If it doesn’t load, <a href="https://mfg-analytics.emergent.host/login">click here</a>.</p>
+  </div>
+
+  <script>
+    const frame = document.getElementById("Twin-Nexline");
+    frame.addEventListener("error", () => {
+      document.getElementById("fallback").style.display = "block";
+    });
+  </script>
+</body>
+</html>
